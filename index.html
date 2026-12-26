@@ -33,7 +33,7 @@
         font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
       }
       main { max-width: 900px; margin: 0 auto; padding: 52px 20px 72px; }
-      h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1.15; margin: 8px 0 14px; letter-spacing: -0.02em; }
+      h1 { font-size: clamp(2rem, 5.4vw, 3.1rem); line-height: 1.12; max-width: 20ch; text-wrap: balance; margin: 8px 0 14px; letter-spacing: -0.02em; }
       h2 { font-size: 1.2rem; margin: 0 0 6px; letter-spacing: -0.01em; }
       p, li { color: var(--muted); }
       a { color: var(--accent); }
@@ -59,6 +59,17 @@
       ul.plain li { padding: 11px 0; border-top: 1px solid var(--border); font-size: .95rem; }
       ul.plain li:first-child { border-top: 0; }
       .tick { color: var(--ok); font-weight: 600; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
+      .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 600; text-decoration: none;
+        background: var(--accent); color: var(--bg); border: 1px solid var(--accent); }
+      .btn.quiet { background: transparent; color: var(--accent); border-color: var(--border); }
+      .btn:hover { filter: brightness(1.08); }
+      a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+      .bug { display: flex; flex-direction: column; }
+      .bug strong { font-size: 1.12rem; }
+      .bug p { flex: 1; }
+      .bug .tick { margin-top: 12px; font-size: .88rem; }
+      .note { font-size: .92rem; margin-top: 18px; }
       footer { margin-top: 54px; padding-top: 22px; border-top: 1px solid var(--border); font-size: .9rem; color: var(--muted); }
       .claim { border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; margin: 18px 0; }
       .claim b { color: var(--text); display: block; margin-bottom: 4px; }
@@ -69,10 +80,87 @@
   <body>
     <main>
       <header>
-        <p class="eyebrow">Distributed systems · coordination · leaderless consensus</p>
-        <h1>Vasilis Nasopoulos</h1>
+        <p class="eyebrow">Vasilis Nasopoulos &middot; distributed systems</p>
+        <h1>I find out why your system runs something twice, or loses it.</h1>
         <p class="lede">
-          I work on <strong>Vortex DSE</strong>, a leaderless protocol that runs
+          Double charges, repeated jobs, bookings that vanish after a crash or a retry.
+          I find the cause, give you a script that reproduces it, and explain the fix.
+        </p>
+        <p class="actions">
+          <a class="btn" href="mailto:vasilis_nasopoulos@hotmail.com?subject=Free%20first%20call">Email me for a free first call</a>
+          <a class="btn quiet" href="#fixed">See what I have found</a>
+        </p>
+        <div class="stats">
+          <div class="stat"><b>7</b><span>bugs I reported that are now fixed</span></div>
+          <div class="stat"><b>6</b><span>projects, from Google ADK to Celery</span></div>
+          <div class="stat"><b>1 week</b><span>typical review, for a fixed price</span></div>
+        </div>
+      </header>
+
+      <section class="panel" id="hire">
+        <h2>Work with me</h2>
+        <ul class="plain">
+          <li><strong>What you get</strong> &mdash; a written report: what goes wrong, a script that reproduces it, and the fix I recommend.</li>
+          <li><strong>How long</strong> &mdash; about one week, for a fixed price agreed before we start.</li>
+          <li><strong>What I look at</strong> &mdash; payments, bookings, stock, job queues, workflows and AI agents: anywhere a retry or a restart can repeat work.</li>
+          <li><strong>What I do not promise</strong> &mdash; that I will find every bug.</li>
+        </ul>
+        <p>
+          The first call is free:
+          <a href="mailto:vasilis_nasopoulos@hotmail.com?subject=Review%20request">vasilis_nasopoulos@hotmail.com</a>
+        </p>
+      </section>
+
+      <section id="fixed">
+        <h2>Found, reported, fixed</h2>
+        <p>Every one is public. Open any card to read the report or the fix.</p>
+        <div class="grid">
+          <a class="card bug" href="https://github.com/google/adk-python/issues/7108">
+            <strong>Google ADK</strong>
+            <p>A resumed AI agent could lose a tool call that never ran.</p>
+            <span class="tick">✓ My report, fixed by Google</span>
+          </a>
+          <a class="card bug" href="https://github.com/google/adk-python/issues/7110">
+            <strong>Google ADK</strong>
+            <p>Two agents could share one name with no warning.</p>
+            <span class="tick">✓ My report, fixed</span>
+          </a>
+          <a class="card bug" href="https://github.com/celery/celery/pull/10598">
+            <strong>Celery</strong>
+            <p>Two tasks could share one name, and one silently replaced the other. It now warns.</p>
+            <span class="tick">✓ My fix, merged</span>
+          </a>
+          <a class="card bug" href="https://github.com/dbos-inc/dbos-transact-py/pull/838">
+            <strong>DBOS</strong>
+            <p>After a crash, recovery could run the wrong workflow.</p>
+            <span class="tick">✓ My fix, merged</span>
+          </a>
+          <a class="card bug" href="https://github.com/deepset-ai/haystack/issues/12672">
+            <strong>Haystack</strong>
+            <p>Resuming a changed pipeline could silently skip a step.</p>
+            <span class="tick">✓ My report, fixed by the project</span>
+          </a>
+          <a class="card bug" href="https://github.com/crewAIInc/crewAI/issues/7154">
+            <strong>crewAI</strong>
+            <p>Replay could attach saved results to the wrong tasks.</p>
+            <span class="tick">✓ My report, fixed by a contributor</span>
+          </a>
+          <a class="card bug" href="https://github.com/hatchet-dev/hatchet/issues/4922">
+            <strong>Hatchet</strong>
+            <p>Two worker actions with one name, and one silently replaced the other.</p>
+            <span class="tick">✓ My report, fixed by the project</span>
+          </a>
+        </div>
+        <p class="note">
+          Still open: OpenXLA has a <a href="https://github.com/openxla/xla/pull/54122">proposed fix that cites my two reports</a>, not merged yet.
+          After <a href="https://github.com/microsoft/garnet/issues/2284">my report on Microsoft Garnet</a>, the project documented the limit instead of changing the behaviour.
+        </p>
+      </section>
+
+      <section id="vortex">
+        <h2>Vortex, my own engine</h2>
+        <p>
+          I also build <strong>Vortex DSE</strong>, a leaderless protocol that runs
           consensus only where it is provably unavoidable &mdash; on silence &mdash; and exactly as much
           as needed. Order and winner are computed by every node from the content, with no vote. The specifications and safety
           proofs below are public and machine-checked; the engine itself is not.
@@ -89,38 +177,6 @@
           <div class="stat"><b>τ</b><span>least coordination, proved: only on silence</span></div>
           <div class="stat"><b>13 / 13</b><span>nodes / countries, one state hash</span></div>
         </div>
-      </header>
-
-      <section class="panel" id="hire">
-        <h2>Work with me</h2>
-        <p class="lede">
-          Does your system ever charge, book or run something twice &mdash; or lose it after a crash
-          or a retry? I find out why, show you how to reproduce it, and explain how to fix it.
-        </p>
-        <ul class="plain">
-          <li><strong>What you get</strong> &mdash; a written report: what goes wrong, a script that reproduces it, and the fix I recommend.</li>
-          <li><strong>How long</strong> &mdash; about one week, for a fixed price agreed before we start.</li>
-          <li><strong>What I look at</strong> &mdash; payments, bookings, stock, job queues, workflows and AI agents: anywhere a retry or a restart can repeat work.</li>
-          <li><strong>What I do not promise</strong> &mdash; that I will find every bug.</li>
-        </ul>
-        <p>
-          The first call is free:
-          <a href="mailto:vasilis_nasopoulos@hotmail.com?subject=Review%20request">vasilis_nasopoulos@hotmail.com</a>
-        </p>
-      </section>
-
-      <section>
-        <h2>Bugs of this kind I have already found</h2>
-        <p>Each one is public: my report, and the fix that followed.</p>
-        <ul class="plain">
-          <li><span class="tick">✓</span> <strong>Google ADK</strong> &mdash; when an AI agent resumed, a tool call that never ran could be lost. <a href="https://github.com/google/adk-python/issues/7108">My report, fixed by Google</a>. Two agents could also share one name with no warning. <a href="https://github.com/google/adk-python/issues/7110">My report, fixed</a>.</li>
-          <li><span class="tick">✓</span> <strong>Celery</strong> &mdash; two tasks could share one name, and one silently replaced the other. It now warns. <a href="https://github.com/celery/celery/pull/10598">My fix, merged</a>.</li>
-          <li><span class="tick">✓</span> <strong>DBOS</strong> &mdash; after a crash, recovery could run the wrong workflow. <a href="https://github.com/dbos-inc/dbos-transact-py/pull/838">My fix, merged</a>.</li>
-          <li><span class="tick">✓</span> <strong>Haystack</strong> &mdash; resuming a changed pipeline could silently skip a step. <a href="https://github.com/deepset-ai/haystack/issues/12672">My report, fixed by the project</a>.</li>
-          <li><span class="tick">✓</span> <strong>crewAI</strong> &mdash; replay could attach saved results to the wrong tasks. <a href="https://github.com/crewAIInc/crewAI/issues/7154">My report, fixed by a contributor</a>.</li>
-          <li><span class="tick">✓</span> <strong>Hatchet</strong> &mdash; two worker actions with one name, and one silently replaced the other. <a href="https://github.com/hatchet-dev/hatchet/issues/4922">My report, fixed by the project</a>.</li>
-          <li><span class="tick">·</span> <strong>Still open</strong> &mdash; OpenXLA has a <a href="https://github.com/openxla/xla/pull/54122">proposed fix that cites my two reports</a>, not merged yet. After <a href="https://github.com/microsoft/garnet/issues/2284">my report on Microsoft Garnet</a>, the project documented the limit instead of changing the behaviour.</li>
-        </ul>
       </section>
 
       <section>
