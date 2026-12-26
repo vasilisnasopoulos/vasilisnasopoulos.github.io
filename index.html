@@ -4,16 +4,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Vasilis Nasopoulos — distributed systems &amp; coordination</title>
-    <meta name="description" content="Machine-checked specifications and proofs for Vortex DSE: TLA+, TLC, Apalache, TLAPS and Lean 4.">
+    <meta name="description" content="I find out why distributed systems charge, book or run something twice, or lose it after a crash. Author of Vortex, a leaderless engine.">
     <link rel="canonical" href="https://vasilisnasopoulos.github.io/">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Vasilis Nasopoulos — distributed systems &amp; coordination">
-    <meta property="og:description" content="Machine-checked specifications and proofs for Vortex DSE: TLA+, TLC, Apalache, TLAPS and Lean 4.">
+    <meta property="og:description" content="I find out why distributed systems charge, book or run something twice, or lose it after a crash. Author of Vortex, a leaderless engine.">
     <meta property="og:url" content="https://vasilisnasopoulos.github.io/">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Vasilis Nasopoulos — distributed systems &amp; coordination">
-    <meta name="twitter:description" content="Machine-checked specifications and proofs for Vortex DSE.">
+    <meta name="twitter:description" content="I find out why distributed systems run something twice, or lose it after a crash.">
 
     <style>
       :root {
@@ -91,6 +91,38 @@
         </div>
       </header>
 
+      <section class="panel" id="hire">
+        <h2>Work with me</h2>
+        <p class="lede">
+          Does your system ever charge, book or run something twice &mdash; or lose it after a crash
+          or a retry? I find out why, show you how to reproduce it, and explain how to fix it.
+        </p>
+        <ul class="plain">
+          <li><strong>What you get</strong> &mdash; a written report: what goes wrong, a script that reproduces it, and the fix I recommend.</li>
+          <li><strong>How long</strong> &mdash; about one week, for a fixed price agreed before we start.</li>
+          <li><strong>What I look at</strong> &mdash; payments, bookings, stock, job queues, workflows and AI agents: anywhere a retry or a restart can repeat work.</li>
+          <li><strong>What I do not promise</strong> &mdash; that I will find every bug.</li>
+        </ul>
+        <p>
+          The first call is free:
+          <a href="mailto:vasilis_nasopoulos@hotmail.com?subject=Review%20request">vasilis_nasopoulos@hotmail.com</a>
+        </p>
+      </section>
+
+      <section>
+        <h2>Bugs of this kind I have already found</h2>
+        <p>Each one is public: my report, and the fix that followed.</p>
+        <ul class="plain">
+          <li><span class="tick">✓</span> <strong>Google ADK</strong> &mdash; when an AI agent resumed, a tool call that never ran could be lost. <a href="https://github.com/google/adk-python/issues/7108">My report, fixed by Google</a>. Two agents could also share one name with no warning. <a href="https://github.com/google/adk-python/issues/7110">My report, fixed</a>.</li>
+          <li><span class="tick">✓</span> <strong>Celery</strong> &mdash; two tasks could share one name, and one silently replaced the other. It now warns. <a href="https://github.com/celery/celery/pull/10598">My fix, merged</a>.</li>
+          <li><span class="tick">✓</span> <strong>DBOS</strong> &mdash; after a crash, recovery could run the wrong workflow. <a href="https://github.com/dbos-inc/dbos-transact-py/pull/838">My fix, merged</a>.</li>
+          <li><span class="tick">✓</span> <strong>Haystack</strong> &mdash; resuming a changed pipeline could silently skip a step. <a href="https://github.com/deepset-ai/haystack/issues/12672">My report, fixed by the project</a>.</li>
+          <li><span class="tick">✓</span> <strong>crewAI</strong> &mdash; replay could attach saved results to the wrong tasks. <a href="https://github.com/crewAIInc/crewAI/issues/7154">My report, fixed by a contributor</a>.</li>
+          <li><span class="tick">✓</span> <strong>Hatchet</strong> &mdash; two worker actions with one name, and one silently replaced the other. <a href="https://github.com/hatchet-dev/hatchet/issues/4922">My report, fixed by the project</a>.</li>
+          <li><span class="tick">·</span> <strong>Still open</strong> &mdash; OpenXLA has a <a href="https://github.com/openxla/xla/pull/54122">proposed fix that cites my two reports</a>, not merged yet. After <a href="https://github.com/microsoft/garnet/issues/2284">my report on Microsoft Garnet</a>, the project documented the limit instead of changing the behaviour.</li>
+        </ul>
+      </section>
+
       <section>
         <h2>See it before reading about it</h2>
         <p>
@@ -117,7 +149,7 @@
           with no leader and no central server.
         </p>
         <ul class="plain">
-          <li><span class="tick">✓</span> <strong>Four months without a stop</strong> — over 6.4 million slots, and the three keep one identical ledger.</li>
+          <li><span class="tick">✓</span> <strong>The machines check each other</strong> — each compares its ledger with the other two as it runs. Since 13 November 2026 those checks have found no mismatch (read 26 December).</li>
           <li><span class="tick">✓</span> <strong>Recovers on its own</strong> — on 10 December the hosting provider stopped the Los Angeles machine without warning. Sixteen minutes later it was back, caught up from the other two and in step again. Nobody touched it.</li>
           <li><span class="tick">✓</span> <strong>100,000 writes per second</strong> with the same ledger on all three (measured 4 October 2026).</li>
           <li><span class="tick">✓</span> <strong>About $15 a month</strong> for the three machines together.</li>
@@ -126,13 +158,14 @@
       </section>
 
       <section>
-        <h2>Try it — free</h2>
+        <h2>Run a pilot</h2>
         <p>
           If you would like to run Vortex on your own systems — game servers, a fleet of
           devices, anything that today depends on a central server or a trusted clock —
           send me an email at
           <a href="mailto:vasilis_nasopoulos@hotmail.com">vasilis_nasopoulos@hotmail.com</a>.
-          <strong>Trials are free.</strong>
+          We agree in writing what the pilot must show, and you decide from the results.
+          Pilots are paid; the first call is free.
         </p>
       </section>
 
@@ -173,8 +206,8 @@
       <section class="panel">
         <h2>One claim that does not rest on me</h2>
         <p>
-          Everything above is my own work, checked with my own tools. This is the
-          exception. On 25 August I published a small property under CC BY 4.0. Within
+          Everything above about Vortex is my own work, checked with my own tools. This is
+          different. On 25 August I published a small property under CC BY 4.0. Within
           three days, three independent engineers had taken it further than I had.
         </p>
         <ul class="plain">
