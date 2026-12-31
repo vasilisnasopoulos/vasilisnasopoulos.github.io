@@ -279,6 +279,9 @@
           receiver instead of assuming it. The three benchmarks above are their authors'
           own work, not mine; all of it is public in
           <a href="https://github.com/langchain-ai/langgraph/issues/8039">langgraph#8039</a>.
+          One failure found there, a finished task that runs again after a crash, now has
+          <a href="https://github.com/langchain-ai/langgraph/issues/9964#issuecomment-8231667066">my fix</a>,
+          confirmed by another engineer on PostgreSQL and SQLite. It is not merged yet.
         </p>
         <div class="grid">
           <a class="card" href="https://github.com/vasilisnasopoulos/recovery-safety-property">
