@@ -101,13 +101,14 @@
         <h2>Work with me</h2>
         <ul class="plain">
           <li><strong>What you get</strong> &mdash; a written report: what goes wrong, a script that reproduces it, and the fix I recommend.</li>
-          <li><strong>How long</strong> &mdash; about one week, for a fixed price agreed before we start.</li>
+          <li><strong>Time &amp; price</strong> &mdash; about one week. The price is negotiable; we agree on a fixed fee before we start.</li>
           <li><strong>What I look at</strong> &mdash; payments, bookings, stock, job queues, workflows and AI agents: anywhere a retry or a restart can repeat work.</li>
           <li><strong>What I do not promise</strong> &mdash; that I will find every bug.</li>
         </ul>
         <p>
-          The first call is free:
-          <a href="mailto:vasilis_nasopoulos@hotmail.com?subject=Review%20request">vasilis_nasopoulos@hotmail.com</a>
+          The first 15-minute call is free.
+          <a href="mailto:vasilis_nasopoulos@hotmail.com?subject=Review%20request">Email me to book it</a>
+          (vasilis_nasopoulos@hotmail.com) with one line about your system.
         </p>
       </section>
 
@@ -164,7 +165,7 @@
           I also build <strong>Vortex DSE</strong>, a leaderless protocol that runs
           consensus only where it is provably unavoidable &mdash; on silence &mdash; and exactly as much
           as needed. Order and winner are computed by every node from the content, with no vote. The specifications and safety
-          proofs below are public and machine-checked; the engine itself is not.
+          proofs below are public and machine-checked.
         </p>
 
         <div class="badges">
@@ -176,7 +177,7 @@
         <div class="stats">
           <div class="stat"><b>325</b><span>TLAPS obligations discharged</span></div>
           <div class="stat"><b>τ</b><span>least coordination, proved: only on silence</span></div>
-          <div class="stat"><b>13 / 13</b><span>nodes / countries, one state hash</span></div>
+          <div class="stat"><b>13 / 13</b><span>servers in 13 countries, one ledger hash (June 2026 test)</span></div>
         </div>
       </section>
 
@@ -198,6 +199,31 @@
         </div>
       </section>
 
+      <section id="demos">
+        <h2>Live demos across 3 continents</h2>
+        <p>
+          The runs below used ordinary $5/mo 1-vCPU servers in Frankfurt, Tokyo and Los Angeles,
+          with no leader and no central server. Each repo also says what went wrong and what the demo does not show.
+        </p>
+        <div class="grid">
+          <a class="card bug" href="https://github.com/vasilisnasopoulos/vortex-tesla-demo">
+            <strong>Three cars, one ledger, no server</strong>
+            <p>Simulated cars sending messages in Tesla&rsquo;s open-source <code>fleet-telemetry</code> format. Los Angeles is stopped and comes back: all three end with the same 155 records, byte for byte. The run also exposed 2 records lost after an &ldquo;OK&rdquo;, since fixed. Not affiliated with Tesla.</p>
+            <span class="tick">✓ GIF + full output</span>
+          </a>
+          <a class="card bug" href="https://github.com/vasilisnasopoulos/vortex-festival-demo">
+            <strong>Festival without a payment server</strong>
+            <p>The network is cut in two for 23&nbsp;s. Both sides keep selling (335 of 377 and 358 of 398 purchases approved), and none of 40 double-spend attacks succeeds.</p>
+            <span class="tick">✓ Raw data + verify scripts</span>
+          </a>
+          <a class="card bug" href="https://github.com/vasilisnasopoulos/vortex-dss-demo">
+            <strong>Drone airspace (ASTM F3548 conflict rule)</strong>
+            <p>Three equal instances made the same decision on all 1,779 requests: 48.7 accepted/s, p99 1.55&nbsp;s, no server errors. InterUSS&rsquo;s target is &ge;2 writes/s with p99 under 5&nbsp;s. The faster settings, where the instances stopped agreeing, are published too.</p>
+            <span class="tick">✓ Raw data + verify.py</span>
+          </a>
+        </div>
+      </section>
+
       <section class="panel">
         <h2>Running, not just proved</h2>
         <p>
@@ -208,7 +234,7 @@
         <ul class="plain">
           <li><span class="tick">✓</span> <strong>The machines check each other</strong> — each compares its ledger with the other two as it runs. Since 13 November 2026 those checks have found no mismatch (read 26 December).</li>
           <li><span class="tick">✓</span> <strong>Recovers on its own</strong> — on 10 December the hosting provider stopped the Los Angeles machine without warning. Sixteen minutes later it was back, caught up from the other two and in step again. Nobody touched it.</li>
-          <li><span class="tick">✓</span> <strong>100,000 writes per second</strong> with the same ledger on all three (measured 4 October 2026).</li>
+          <li><span class="tick">✓</span> <strong>100,000 writes per second</strong> with the same ledger on all three (one-minute test, 4 October 2026).</li>
           <li><span class="tick">✓</span> <strong>About $15 a month</strong> for the three machines together.</li>
           <li><span class="tick">·</span> <strong>Limits, stated plainly</strong> — writes are not flushed to disk one by one, and today a single CPU core is the ceiling.</li>
         </ul>
@@ -294,8 +320,7 @@
 
       <footer>
         <p>
-          Public artifacts are Apache-2.0; the whitepaper is CC BY-NC-ND 4.0.
-          The engine itself is my own and is not published.
+          Licences differ by repository. Vortex is my own engine.
         </p>
         <p>
           <a href="https://github.com/vasilisnasopoulos">GitHub</a> ·
